@@ -114,6 +114,13 @@ tests:
           path: spec.template.spec.serviceAccountName
           value: RELEASE-NAME-ui
 
+  - it: should not automount the service account token
+    template: ui-deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.automountServiceAccountToken
+          value: false
+
   - it: should have correct container port
     template: ui-deployment.yaml
     asserts:
